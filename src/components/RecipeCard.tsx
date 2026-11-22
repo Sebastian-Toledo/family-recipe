@@ -56,6 +56,7 @@ export function RecipeCard({ recipe, loggedIn = false }: { recipe: RecipeSummary
           title={recipe.title}
           isFavorite={recipe.isFavorite}
           canEdit={recipe.canEdit}
+          canDelete={recipe.canDelete}
           loggedIn={loggedIn}
         />
       </div>

@@ -12,6 +12,7 @@ interface Props {
   title: string;
   isFavorite: boolean;
   canEdit: boolean;
+  canDelete: boolean;
   loggedIn: boolean;
 }
 
@@ -19,10 +20,10 @@ const MENU_WIDTH = 224;
 
 /**
  * Botón ⋮ de la tarjeta: las mismas acciones que dentro de la receta (favorita, compartir,
- * imprimir y, si la cargaste vos, editar y borrar) sin tener que entrar.
+ * imprimir, editar si la cargaste vos y borrar sólo para quien administra) sin tener que entrar.
  * En el celular se abre como una hoja desde abajo; en la compu, como un menú al lado del botón.
  */
-export default function CardMenu({ recipeId, title, isFavorite, canEdit, loggedIn }: Props) {
+export default function CardMenu({ recipeId, title, isFavorite, canEdit, canDelete, loggedIn }: Props) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -168,12 +169,13 @@ export default function CardMenu({ recipeId, title, isFavorite, canEdit, loggedI
               <Link role="menuitem" href={`${href}?imprimir=1`} className={item} onClick={() => setOpen(false)}>
                 <Printer className="size-4 text-accent" /> Imprimir
               </Link>
+              {(canEdit || canDelete) && <hr className="my-1 border-line" />}
               {canEdit && (
-                <>
-                  <hr className="my-1 border-line" />
-                  <Link role="menuitem" href={`${href}/editar`} className={item} onClick={() => setOpen(false)}>
-                    <Pencil className="size-4 text-accent" /> Editar
-                  </Link>
+                <Link role="menuitem" href={`${href}/editar`} className={item} onClick={() => setOpen(false)}>
+                  <Pencil className="size-4 text-accent" /> Editar
+                </Link>
+              )}
+              {canDelete && (
                   <button
                     role="menuitem"
                     type="button"
@@ -185,7 +187,6 @@ export default function CardMenu({ recipeId, title, isFavorite, canEdit, loggedI
                   >
                     <Trash2 className="size-4 text-accent" /> Borrar
                   </button>
-                </>
               )}
             </div>
           </div>,
@@ -203,7 +204,7 @@ export default function CardMenu({ recipeId, title, isFavorite, canEdit, loggedI
           document.body
         )}
 
-      {canEdit && (
+      {canDelete && (
         <dialog ref={dialog} className="card m-auto w-[min(28rem,90vw)] p-6 text-ink shadow-xl backdrop:bg-black/40">
           <h2 className="text-xl font-bold">¿Borrar “{title}”?</h2>
           <p className="mt-2 text-muted">Se borra para todos y no se puede deshacer.</p>

@@ -7,7 +7,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { favorites, recipes } from "@/db/schema";
 import { CATEGORY_NAMES } from "./categories";
-import { canEditRecipe, getUser } from "./session";
+import { canDeleteRecipe, canEditRecipe, getUser } from "./session";
 import { ALLOWED_IMAGE_TYPES, MAX_IMAGE_BYTES, deleteImage, saveImage } from "./storage";
 
 export type FieldErrors = Partial<Record<"title" | "category" | "ingredients" | "steps" | "image", string>>;
@@ -103,7 +103,7 @@ export async function deleteRecipe(id: number, stay = false): Promise<{ error?: 
 
   const [existing] = await db.select().from(recipes).where(eq(recipes.id, id));
   if (!existing) return { error: "Esa receta ya no existe." };
-  if (!canEditRecipe(currentUser, existing.createdById)) return { error: "Sólo quien cargó la receta puede borrarla." };
+  if (!canDeleteRecipe(currentUser)) return { error: "Sólo quien administra el recetario puede borrar recetas." };
 
   await db.delete(recipes).where(eq(recipes.id, id));
   await deleteImage(existing.imageUrl);

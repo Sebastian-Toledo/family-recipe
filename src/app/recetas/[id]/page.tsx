@@ -87,6 +87,7 @@ export default async function RecipePage({ params, searchParams }: Props) {
             title={recipe.title}
             isFavorite={recipe.isFavorite}
             canEdit={recipe.canEdit}
+            canDelete={recipe.canDelete}
             loggedIn={Boolean(user)}
           />
         </div>

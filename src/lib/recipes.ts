@@ -2,7 +2,7 @@ import "server-only";
 import { and, desc, eq, like, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { favorites, recipes, user } from "@/db/schema";
-import { canEditRecipe } from "./session";
+import { canDeleteRecipe, canEditRecipe } from "./session";
 
 export interface RecipeFilters {
   q?: string;
@@ -66,6 +66,7 @@ export async function listRecipes(filters: RecipeFilters, viewer?: Viewer) {
     ...r,
     isFavorite: Boolean(r.isFavorite),
     canEdit: canEditRecipe(viewer, createdById),
+    canDelete: canDeleteRecipe(viewer),
   }));
 }
 
@@ -88,6 +89,7 @@ export async function getRecipe(id: number, viewer?: { id: string; email?: strin
     createdByName: row.createdByName,
     isFavorite: Boolean(row.isFavorite),
     canEdit: canEditRecipe(viewer, row.recipe.createdById),
+    canDelete: canDeleteRecipe(viewer),
   };
 }
 

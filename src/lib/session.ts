@@ -22,6 +22,11 @@ export function canEditRecipe(user: { id: string; email?: string | null } | null
   return Boolean(user && (user.id === createdById || isAdmin(user)));
 }
 
+/** Sólo la cuenta de ADMIN_EMAIL puede borrar recetas (así nadie más borra las recetas base). */
+export function canDeleteRecipe(user: { email?: string | null } | null | undefined) {
+  return isAdmin(user);
+}
+
 /** Para páginas que exigen sesión: si no hay, manda a /ingresar y después vuelve a `returnTo`. */
 export async function requireUser(returnTo: string) {
   const user = await getUser();

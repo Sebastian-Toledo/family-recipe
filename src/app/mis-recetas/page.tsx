@@ -14,7 +14,7 @@ export default async function MyRecipesPage() {
   return (
     <>
       <h1 className="text-3xl font-bold sm:text-4xl">Mis recetas</h1>
-      <p className="mt-2 mb-8 text-muted">Las recetas que cargaste vos. Usá los tres puntos de cada una para editarla o borrarla.</p>
+      <p className="mt-2 mb-8 text-muted">Las recetas que cargaste vos. Usá los tres puntos de cada una para editarla.</p>
       {recipes.length ? (
         <RecipeGrid recipes={recipes} loggedIn />
       ) : (

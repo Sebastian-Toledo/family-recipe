@@ -11,11 +11,12 @@ interface Props {
   title: string;
   isFavorite: boolean;
   canEdit: boolean;
+  canDelete: boolean;
   loggedIn: boolean;
 }
 
 /** Botonera de la receta: favorita, compartir, imprimir, editar y borrar. */
-export default function RecipeActions({ recipeId, title, isFavorite, canEdit, loggedIn }: Props) {
+export default function RecipeActions({ recipeId, title, isFavorite, canEdit, canDelete, loggedIn }: Props) {
   const router = useRouter();
   const [favorite, setOptimisticFavorite] = useOptimistic(isFavorite);
   const [, startTransition] = useTransition();
@@ -83,20 +84,21 @@ export default function RecipeActions({ recipeId, title, isFavorite, canEdit, lo
           <Printer className="size-4" /> Imprimir
         </button>
         {canEdit && (
-          <>
-            <Link href={`/recetas/${recipeId}/editar`} className="btn-ghost text-accent">
-              <Pencil className="size-4" /> Editar
-            </Link>
-            <button type="button" onClick={() => dialog.current?.showModal()} className="btn-ghost text-accent">
-              <Trash2 className="size-4" /> Borrar
-            </button>
-          </>
+          <Link href={`/recetas/${recipeId}/editar`} className="btn-ghost text-accent">
+            <Pencil className="size-4" /> Editar
+          </Link>
+        )}
+        {canDelete && (
+          <button type="button" onClick={() => dialog.current?.showModal()} className="btn-ghost text-accent">
+            <Trash2 className="size-4" /> Borrar
+          </button>
         )}
       </div>
       <p role="status" className="mt-3 h-5 text-sm font-semibold text-accent">
         {message}
       </p>
 
+      {canDelete && (
       <dialog ref={dialog} className="card m-auto w-[min(28rem,90vw)] p-6 text-ink shadow-xl backdrop:bg-black/40">
         <h2 className="text-xl font-bold">¿Borrar “{title}”?</h2>
         <p className="mt-2 text-muted">Se borra para todos y no se puede deshacer.</p>
@@ -109,6 +111,7 @@ export default function RecipeActions({ recipeId, title, isFavorite, canEdit, lo
           </button>
         </div>
       </dialog>
+      )}
     </div>
   );
 }
