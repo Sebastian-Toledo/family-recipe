@@ -36,7 +36,7 @@ const EMPTY: RecipeFormValues = {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="card space-y-5 p-5 md:p-8">
+    <section className="card space-y-5 p-4 sm:p-5 md:p-8">
       <h2 className="text-xl font-bold">{title}</h2>
       {children}
     </section>
@@ -230,18 +230,18 @@ export default function RecipeForm({ initial = EMPTY }: { initial?: RecipeFormVa
         <Section title="Preparación *">
           <ol className="space-y-4">
             {steps.map((step, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <span className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-brand-500 font-bold text-white">{i + 1}</span>
+              <li key={i} className="flex items-start gap-2 sm:gap-3">
+                <span className="mt-1 grid size-7 shrink-0 place-items-center rounded-full bg-brand-500 text-sm font-bold text-white sm:size-8 sm:text-base">{i + 1}</span>
                 <textarea
                   name="steps"
-                  rows={2}
+                  rows={3}
                   value={step}
                   onChange={(e) => setSteps((prev) => prev.map((s, j) => (j === i ? e.target.value : s)))}
                   placeholder={i === 0 ? "Ej: Precalentar el horno a 180 °C." : "Siguiente paso…"}
                   aria-label={`Paso ${i + 1}`}
-                  className="field"
+                  className="field min-w-0 flex-1"
                 />
-                <div className="flex flex-col">
+                <div className="-mr-1 flex flex-col sm:mr-0">
                   <button type="button" className="btn-ghost p-1.5" aria-label="Subir paso" disabled={i === 0} onClick={() => moveStep(i, -1)}>
                     <ArrowUp className="size-4" />
                   </button>
@@ -278,11 +278,11 @@ export default function RecipeForm({ initial = EMPTY }: { initial?: RecipeFormVa
           />
         </Section>
 
-        <div className="flex items-center justify-end gap-3 pb-4">
+        <div className="sticky bottom-0 z-10 -mx-4 flex items-center justify-end gap-3 border-t border-line bg-surface/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:pt-0 sm:pb-4 sm:backdrop-blur-none">
           <Link href={isEdit ? `/recetas/${initial.id}` : "/"} className="btn-ghost">
             Cancelar
           </Link>
-          <button type="submit" className="btn-primary px-6 py-3 text-base" disabled={pending}>
+          <button type="submit" className="btn-primary flex-1 px-6 py-3 text-base sm:flex-none" disabled={pending}>
             {pending && <Loader2 className="size-4 animate-spin" />}
             {pending ? "Guardando…" : isEdit ? "Guardar cambios" : "Guardar receta"}
           </button>

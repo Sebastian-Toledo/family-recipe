@@ -8,11 +8,12 @@ import { TONE_CLASSES, categoryTone } from "@/lib/categories";
 import RecipeImage from "@/components/RecipeImage";
 import RecipeActions from "@/components/RecipeActions";
 import IngredientChecklist from "@/components/IngredientChecklist";
+import AutoPrint from "@/components/AutoPrint";
 import { RecipeGrid } from "@/components/RecipeCard";
 
 type Props = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ guardada?: string }>;
+  searchParams: Promise<{ guardada?: string; imprimir?: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -24,33 +25,34 @@ const dateFormat = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "lo
 
 export default async function RecipePage({ params, searchParams }: Props) {
   const { id } = await params;
-  const { guardada } = await searchParams;
+  const { guardada, imprimir } = await searchParams;
   const user = await getUser();
   const recipe = await getRecipe(Number(id), user);
   if (!recipe) notFound();
 
-  const related = (await listRecipes({ category: recipe.category }, user?.id))
+  const related = (await listRecipes({ category: recipe.category }, user))
     .filter((r) => r.id !== recipe.id)
     .slice(0, 4);
   const categoryHref = `/?categoria=${encodeURIComponent(recipe.category)}`;
 
   return (
     <article>
+      {imprimir && <AutoPrint />}
       {guardada && (
         <p role="status" className="mb-6 rounded-lg bg-green-50 px-4 py-3 font-semibold text-green-800 print:hidden dark:bg-green-950 dark:text-green-200">
           ✓ Receta guardada
         </p>
       )}
 
-      <nav aria-label="Ruta" className="mb-4 flex items-center gap-1 text-sm text-muted print:hidden">
+      <nav aria-label="Ruta" className="mb-4 flex min-w-0 items-center gap-1 text-sm text-muted print:hidden">
         <Link href="/" className="hover:text-accent hover:underline">
           Recetas
         </Link>
-        <ChevronRight className="size-4" />
-        <Link href={categoryHref} className="hover:text-accent hover:underline">
+        <ChevronRight className="size-4 shrink-0" />
+        <Link href={categoryHref} className="shrink-0 hover:text-accent hover:underline">
           {recipe.category}
         </Link>
-        <ChevronRight className="size-4" />
+        <ChevronRight className="size-4 shrink-0" />
         <span className="truncate">{recipe.title}</span>
       </nav>
 
@@ -59,7 +61,7 @@ export default async function RecipePage({ params, searchParams }: Props) {
           <p className={`text-sm font-bold tracking-wider uppercase ${TONE_CLASSES[categoryTone(recipe.category)].label}`}>
             {recipe.category}
           </p>
-          <h1 className="mt-2 text-4xl font-bold md:text-5xl">{recipe.title}</h1>
+          <h1 className="mt-2 text-3xl font-bold break-words sm:text-4xl md:text-5xl">{recipe.title}</h1>
           {recipe.description && <p className="mt-4 text-lg whitespace-pre-line text-muted">{recipe.description}</p>}
 
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-muted">
@@ -93,13 +95,13 @@ export default async function RecipePage({ params, searchParams }: Props) {
           src={recipe.imageUrl}
           alt={recipe.title}
           category={recipe.category}
-          className="h-64 rounded-2xl shadow-md md:h-96"
+          className="order-first h-56 rounded-2xl shadow-md sm:h-72 md:h-96 lg:order-none"
           emojiClassName="text-8xl"
         />
       </div>
 
       <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[minmax(260px,1fr)_2fr] md:gap-12">
-        <section className="card self-start p-6 md:sticky md:top-24">
+        <section className="card self-start p-5 sm:p-6 md:sticky md:top-24">
           <h2 className="text-2xl font-bold">Ingredientes</h2>
           <p className="mt-1 mb-4 text-sm text-muted print:hidden">Tocá cada uno para ir tachando lo que ya tenés.</p>
           <IngredientChecklist ingredients={recipe.ingredients} />
@@ -113,7 +115,7 @@ export default async function RecipePage({ params, searchParams }: Props) {
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-alt-100 font-heading font-bold text-alt-700 dark:bg-alt-500/20 dark:text-alt-300">
                   {i + 1}
                 </span>
-                <p className="pt-1 text-lg whitespace-pre-line">{step}</p>
+                <p className="min-w-0 pt-1 text-lg break-words whitespace-pre-line">{step}</p>
               </li>
             ))}
           </ol>

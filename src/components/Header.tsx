@@ -22,16 +22,16 @@ export default async function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur print:hidden">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85 print:hidden">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
         <Link href="/" className="flex min-w-0 items-center gap-3">
-          <Logo className="size-10 shrink-0" />
+          <Logo className="size-9 shrink-0 sm:size-10" />
           <span className="truncate font-heading text-base font-bold sm:text-xl">{SITE_NAME}</span>
         </Link>
 
         <NavLinks links={links} />
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <ThemeMenu />
           {user ? (
             <>
@@ -52,7 +52,7 @@ export default async function Header() {
               )}
             </div>
           )}
-          <MobileMenu links={links} loggedIn={Boolean(user)} signUpOpen={isSignUpOpen} />
+          <MobileMenu links={links} user={user ? { name: user.name, email: user.email } : null} signUpOpen={isSignUpOpen} />
         </div>
       </div>
       <div aria-hidden className="h-1 bg-gradient-to-r from-brand-500 to-alt-500" />

@@ -9,12 +9,12 @@ export const metadata: Metadata = { title: "Mis recetas" };
 
 export default async function MyRecipesPage() {
   const user = await requireUser("/mis-recetas");
-  const recipes = await listRecipes({ createdBy: user.id }, user.id);
+  const recipes = await listRecipes({ createdBy: user.id }, user);
 
   return (
     <>
-      <h1 className="text-4xl font-bold">Mis recetas</h1>
-      <p className="mt-2 mb-8 text-muted">Las recetas que cargaste vos. Entrá a cualquiera para editarla.</p>
+      <h1 className="text-3xl font-bold sm:text-4xl">Mis recetas</h1>
+      <p className="mt-2 mb-8 text-muted">Las recetas que cargaste vos. Usá los tres puntos de cada una para editarla o borrarla.</p>
       {recipes.length ? (
         <RecipeGrid recipes={recipes} loggedIn />
       ) : (

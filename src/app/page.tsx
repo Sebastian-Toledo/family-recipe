@@ -6,8 +6,8 @@ import { getUser } from "@/lib/session";
 import { RecipeGrid, RecipeGridSkeleton } from "@/components/RecipeCard";
 import SearchBox from "@/components/SearchBox";
 import EmptyState from "@/components/EmptyState";
-import Logo from "@/components/Logo";
 import Namaste from "@/components/Namaste";
+import HeroPhoto from "@/components/HeroPhoto";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
 type SearchParams = Promise<{ q?: string; categoria?: string }>;
@@ -27,17 +27,26 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
 
   return (
     <>
-      <section className="mb-8 rounded-2xl bg-gradient-to-br from-brand-200 to-alt-300/70 px-6 py-10 text-center md:py-14 dark:from-brand-500/25 dark:to-alt-500/20">
-        <Logo className="mx-auto mb-4 size-16" />
-        <h1 className="text-4xl font-bold md:text-5xl">{SITE_NAME}</h1>
-        <p className="mx-auto mt-3 max-w-2xl text-lg text-muted">{SITE_TAGLINE}</p>
-        <Suspense>
-          <SearchBox />
-        </Suspense>
+      {/* Portada: la foto y, de fondo, los colores del tema elegido. */}
+      <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-200 via-pop-100 to-alt-300 px-5 py-8 sm:px-8 md:py-12 lg:px-12 dark:from-brand-500/35 dark:via-pop-500/10 dark:to-alt-500/30">
+        <div aria-hidden className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-brand-400/30 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-20 -bottom-28 size-80 rounded-full bg-alt-500/30 blur-3xl" />
+        <div className="relative grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-12">
+          <div className="text-center md:order-first md:text-left">
+            <h1 className="text-4xl font-bold sm:text-5xl lg:text-6xl">{SITE_NAME}</h1>
+            <p className="mx-auto mt-3 max-w-xl text-lg text-ink/75 md:mx-0">{SITE_TAGLINE}</p>
+            <Suspense>
+              <SearchBox className="md:mx-0" />
+            </Suspense>
+          </div>
+          <div className="order-first md:order-none">
+            <HeroPhoto />
+          </div>
+        </div>
       </section>
 
       {categories.length > 0 && (
-        <nav aria-label="Categorías" className="mb-8 flex flex-wrap gap-2">
+        <nav aria-label="Categorías" className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           {[{ category: "", count: total }, ...categories].map((c) => {
             const active = c.category === categoria;
             return (
@@ -46,7 +55,7 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
                 href={chipHref(c.category || null, q)}
                 aria-current={active ? "page" : undefined}
                 scroll={false}
-                className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors ${
                   active
                     ? "border-brand-500 bg-brand-500 text-white"
                     : "border-brand-500/60 text-accent hover:bg-brand-50 dark:hover:bg-subtle"
@@ -71,7 +80,7 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
 
 async function Results({ q, category }: { q: string; category: string }) {
   const user = await getUser();
-  const recipes = await listRecipes({ q, category }, user?.id);
+  const recipes = await listRecipes({ q, category }, user);
 
   if (recipes.length > 0) return <RecipeGrid recipes={recipes} loggedIn={Boolean(user)} />;
 

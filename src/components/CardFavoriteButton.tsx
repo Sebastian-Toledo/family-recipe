@@ -23,7 +23,7 @@ export default function CardFavoriteButton({ recipeId, title, isFavorite }: { re
       aria-pressed={favorite}
       aria-label={label}
       title={favorite ? "Sacar de favoritas" : "Guardar en favoritas"}
-      className={`absolute top-3 right-3 z-10 rounded-full bg-white p-1.5 shadow transition hover:scale-110 focus-visible:outline-2 focus-visible:outline-brand-500 print:hidden ${
+      className={`absolute top-5 right-5 z-10 rounded-full bg-white p-1.5 shadow transition hover:scale-110 focus-visible:outline-2 focus-visible:outline-brand-500 print:hidden ${
         favorite ? "" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 max-md:opacity-90"
       }`}
     >

@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Loader2, Search } from "lucide-react";
 
 /** Buscador que actualiza ?q= en la URL mientras escribís (así se puede compartir el link). */
-export default function SearchBox() {
+export default function SearchBox({ className = "" }: { className?: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -38,7 +38,7 @@ export default function SearchBox() {
 
   const Icon = pending ? Loader2 : Search;
   return (
-    <div className="relative mx-auto mt-6 max-w-xl">
+    <div className={`relative mx-auto mt-6 max-w-xl ${className}`}>
       <Icon className={`pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted ${pending ? "animate-spin" : ""}`} />
       <input
         type="search"

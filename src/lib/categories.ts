@@ -40,17 +40,20 @@ export function categoryTone(name: string): Tone {
 }
 
 // Clases completas (Tailwind sólo genera las clases que encuentra escritas tal cual en el código).
-export const TONE_CLASSES: Record<Tone, { placeholder: string; label: string }> = {
+export const TONE_CLASSES: Record<Tone, { placeholder: string; label: string; card: string }> = {
   brand: {
     placeholder: "from-brand-300/70 to-brand-100 dark:from-brand-500/30 dark:to-brand-500/5",
     label: "text-brand-600 dark:text-brand-300",
+    card: "border-brand-200 from-brand-100 via-brand-50 to-surface dark:border-brand-500/30 dark:from-brand-500/25 dark:via-brand-500/10 dark:to-surface",
   },
   alt: {
     placeholder: "from-alt-300/70 to-alt-100 dark:from-alt-500/30 dark:to-alt-500/5",
     label: "text-alt-700 dark:text-alt-300",
+    card: "border-alt-300/60 from-alt-100 via-alt-50 to-surface dark:border-alt-500/30 dark:from-alt-500/25 dark:via-alt-500/10 dark:to-surface",
   },
   pop: {
     placeholder: "from-pop-300/70 to-pop-100 dark:from-pop-500/30 dark:to-pop-500/5",
     label: "text-pop-700 dark:text-pop-300",
+    card: "border-pop-300/60 from-pop-100 via-pop-50 to-surface dark:border-pop-500/30 dark:from-pop-500/25 dark:via-pop-500/10 dark:to-surface",
   },
 };

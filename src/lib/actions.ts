@@ -96,7 +96,8 @@ export async function saveRecipe(_prev: RecipeFormState, formData: FormData): Pr
   redirect(`/recetas/${recipeId}?guardada=1`);
 }
 
-export async function deleteRecipe(id: number): Promise<{ error?: string }> {
+/** Borra la receta. Desde la receta vuelve al inicio; desde una tarjeta (`stay`) se queda en la misma página. */
+export async function deleteRecipe(id: number, stay = false): Promise<{ error?: string }> {
   const currentUser = await getUser();
   if (!currentUser) return { error: "Tu sesión expiró. Volvé a ingresar." };
 
@@ -107,6 +108,7 @@ export async function deleteRecipe(id: number): Promise<{ error?: string }> {
   await db.delete(recipes).where(eq(recipes.id, id));
   await deleteImage(existing.imageUrl);
   revalidatePath("/", "layout");
+  if (stay) return {};
   redirect("/");
 }
 

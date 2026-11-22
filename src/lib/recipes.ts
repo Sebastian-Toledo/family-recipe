@@ -24,12 +24,16 @@ const summaryColumns = (viewerId?: string) => ({
   author: recipes.author,
   prepTime: recipes.prepTime,
   imageUrl: recipes.imageUrl,
+  createdById: recipes.createdById,
   isFavorite: isFavoriteFor(viewerId),
 });
 
+type Viewer = { id: string; email?: string | null } | null | undefined;
+
 export type RecipeSummary = Awaited<ReturnType<typeof listRecipes>>[number];
 
-export async function listRecipes(filters: RecipeFilters, viewerId?: string) {
+export async function listRecipes(filters: RecipeFilters, viewer?: Viewer) {
+  const viewerId = viewer?.id;
   const where: SQL[] = [];
 
   const q = filters.q?.trim();
@@ -58,7 +62,11 @@ export async function listRecipes(filters: RecipeFilters, viewerId?: string) {
     .where(where.length ? and(...where) : undefined)
     .orderBy(desc(recipes.createdAt), desc(recipes.id));
 
-  return rows.map((r) => ({ ...r, isFavorite: Boolean(r.isFavorite) }));
+  return rows.map(({ createdById, ...r }) => ({
+    ...r,
+    isFavorite: Boolean(r.isFavorite),
+    canEdit: canEditRecipe(viewer, createdById),
+  }));
 }
 
 export async function getRecipe(id: number, viewer?: { id: string; email?: string | null } | null) {
